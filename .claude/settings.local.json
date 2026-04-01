@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls c:/Users/Kien/Desktop/csulb/spring2026/cecs327/*.py)"
+    ]
+  }
+}

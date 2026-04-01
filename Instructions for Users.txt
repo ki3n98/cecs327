@@ -1,0 +1,127 @@
+Instructions for Users
+======================
+
+Overview
+--------
+This project consists of two Python programs that communicate over a TCP network connection:
+
+  - server.py  : Listens for incoming client connections and echoes messages back.
+  - client.py  : Connects to the server, sends messages, and displays the server's response.
+
+Requirements
+------------
+  - Python 3.x installed on your machine.
+  - Both programs must be run on machines that can reach each other over the network
+    (or both on the same machine using the loopback address 127.0.0.1).
+
+----------------------------------------------------------------------
+How to Run the Server (server.py)
+----------------------------------------------------------------------
+
+1. Open a terminal (Command Prompt, PowerShell, or a Unix/macOS terminal).
+
+2. Navigate to the folder containing server.py:
+     cd path/to/cecs327
+
+3. Run the server:
+     python server.py
+
+4. When prompted, enter the settings:
+
+   Enter server IP address to bind:
+     - To accept connections from any network interface, enter:  0.0.0.0
+     - To accept connections from the local machine only, enter: 127.0.0.1
+     - To bind to a specific network IP (e.g., your LAN IP), enter that address.
+
+   Enter port number:
+     - Choose any available port between 1 and 65535.
+     - Recommended: use a port above 1024 (e.g., 5000, 8080, 9000) to avoid
+       requiring administrator/root privileges.
+     - Example: 5000
+
+5. The server will print:
+     Server listening on <IP>:<port>
+   It is now ready and waiting for a client to connect.
+
+6. The server runs continuously. To stop it, press Ctrl+C in the terminal.
+
+----------------------------------------------------------------------
+How to Run the Client (client.py)
+----------------------------------------------------------------------
+
+1. Open a SEPARATE terminal window (keep the server running in the first one).
+
+2. Navigate to the folder containing client.py:
+     cd path/to/cecs327
+
+3. Run the client:
+     python client.py
+
+4. When prompted, enter the settings:
+
+   Enter server IP address:
+     - If the server is on the SAME machine, enter: 127.0.0.1
+     - If the server is on a DIFFERENT machine on your network, enter that
+       machine's IP address (e.g., 192.168.1.10).
+     - This must match the IP the server is reachable on, not necessarily
+       the IP it bound to (e.g., if the server bound to 0.0.0.0, connect
+       using the server machine's actual IP or 127.0.0.1 if local).
+
+   Enter port number:
+     - Enter the SAME port number you used when starting the server.
+     - Example: 5000
+
+5. Once connected, you will see:
+     Connected to server. Type your message (or 'quit' to exit):
+
+6. Type any message and press Enter. The server will echo it back.
+   You will see:
+     Server response: <your message>
+
+7. To disconnect, type:
+     quit
+
+----------------------------------------------------------------------
+Example Session (Both on the Same Machine)
+----------------------------------------------------------------------
+
+Terminal 1 - Server:
+  $ python server.py
+  Enter server IP address to bind: 127.0.0.1
+  Enter port number: 5000
+  Server listening on 127.0.0.1:5000
+  Connection from: ('127.0.0.1', 54321)
+  Received: Hello, server!
+
+Terminal 2 - Client:
+  $ python client.py
+  Enter server IP address: 127.0.0.1
+  Enter port number: 5000
+  Connected to server. Type your message (or 'quit' to exit):
+  Enter message: Hello, server!
+  Server response: Hello, server!
+  Enter message: quit
+
+----------------------------------------------------------------------
+Troubleshooting
+----------------------------------------------------------------------
+
+  "Connection refused"
+    - The server is not running, or the IP/port entered in the client
+      does not match what the server is bound to.
+    - Start the server before running the client.
+
+  "Invalid IP address"
+    - Make sure you are entering a valid IPv4 address (e.g., 127.0.0.1).
+    - Do not enter a hostname like "localhost" — use its IP equivalent.
+
+  "Invalid port number"
+    - Port must be an integer between 1 and 65535.
+
+  Firewall blocking the connection
+    - If the client and server are on different machines, ensure your
+      firewall allows inbound TCP connections on the chosen port.
+
+  Port already in use
+    - Another program may be using that port. Try a different port number
+      on both the server and client.
